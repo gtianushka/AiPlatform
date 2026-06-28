@@ -11,7 +11,7 @@ import {
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { navItems } from "@/data/mockDashboard";
+import { pages } from "@/navigation/pageRegistry";
 
 const iconMap: Record<string, React.ElementType> = {
   Dashboard: LayoutDashboard,
@@ -22,7 +22,12 @@ const iconMap: Record<string, React.ElementType> = {
   Settings: Settings,
 };
 
-export function Sidebar() {
+interface SidebarProps {
+  activePath: string;
+  onNavigate: (path: string) => void;
+}
+
+export function Sidebar({ activePath, onNavigate }: SidebarProps) {
   return (
     <aside className="flex h-screen w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex h-16 items-center gap-2.5 border-b border-sidebar-border px-5">
@@ -38,22 +43,28 @@ export function Sidebar() {
       </div>
 
       <nav className="flex-1 space-y-1 px-3 py-4">
-        {navItems.map((item) => {
+        {pages.map((item) => {
           const Icon = iconMap[item.label] ?? LayoutDashboard;
+          const isActive = activePath === item.path;
+
           return (
             <a
-              key={item.label}
-              href={item.href}
+              key={item.id}
+              href={`#${item.path}`}
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate(item.path);
+              }}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                item.active
+                isActive
                   ? "bg-sidebar-accent/20 text-white"
                   : "text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground",
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
               {item.label}
-              {item.active && (
+              {isActive && (
                 <ChevronRight className="ml-auto h-4 w-4 opacity-60" />
               )}
             </a>

@@ -66,7 +66,7 @@ export function BusinessConfigurationForm({
               Business Configuration
             </CardTitle>
             <CardDescription>
-              Define ICP, personas, and qualification rules — then run the planner
+              Define ICP, personas, and qualification rules - then run the planner
             </CardDescription>
           </div>
           <Button onClick={onRun} disabled={isRunning || !goal.trim()} size="lg">

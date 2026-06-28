@@ -202,12 +202,3 @@ export const recommendation: Recommendation = {
   ],
   draftSubject: "Quick idea for scaling Acme's outbound",
 };
-
-export const navItems = [
-  { label: "Dashboard", href: "#", active: true },
-  { label: "Runs", href: "#", active: false },
-  { label: "Companies", href: "#", active: false },
-  { label: "Agents", href: "#", active: false },
-  { label: "Memory", href: "#", active: false },
-  { label: "Settings", href: "#", active: false },
-];

@@ -34,7 +34,7 @@ export function AgentTimeline({ steps }: AgentTimelineProps) {
     <Card className="h-full">
       <CardHeader className="pb-3">
         <CardTitle className="text-base">Agent Execution Timeline</CardTitle>
-        <CardDescription>Live sequential trace from LangGraph</CardDescription>
+        <CardDescription>Sequential trace from LangGraph</CardDescription>
       </CardHeader>
       <CardContent>
         {steps.every((s) => s.status === "pending") ? (
