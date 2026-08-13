@@ -1,4 +1,4 @@
-"""HTTP API layer — route handlers and dependencies."""
+"""Intializing HTTP API layer — route handlers and dependencies."""
 
 from api.router import api_router
 
